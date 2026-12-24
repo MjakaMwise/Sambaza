@@ -25,6 +25,13 @@ def get_private_ip():
         return None
 
 
+# The port that was typed after "python main.py"
+def port_from(text):
+    if not text.isdecimal() or not 1 <= int(text) <= 65535:
+        sys.exit("Usage: python main.py [port]\nThe port is a number from 1 to 65535, for example 8001.")
+    return int(text)
+
+
 # Explains why the screen cannot be captured
 def capture_problem(error):
     text = f"The screen cannot be captured: {error}"
@@ -218,8 +225,6 @@ refresh()
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:
-        if not sys.argv[1].isdecimal():
-            sys.exit("Usage: python main.py [port]")
-        PORT = int(sys.argv[1])
+        PORT = port_from(sys.argv[1])
     signal.signal(signal.SIGINT, lambda *_: close_window())  # Ctrl-C in the terminal
     root.mainloop()

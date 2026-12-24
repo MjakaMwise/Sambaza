@@ -146,6 +146,12 @@ class WindowTest(unittest.TestCase):
             main.stop_button.invoke()
         self.assertEqual(threads, {threading.main_thread()})
 
+    def test_refuses_a_port_that_does_not_exist(self):
+        self.assertEqual(main.port_from("8001"), 8001)
+        for text in ("0", "65536", "-1", "web", ""):
+            with self.assertRaises(SystemExit):
+                main.port_from(text)
+
     def test_closing_the_window_ends_the_sharing(self):
         main.start_button.invoke()
         stream, running = self.watch(), main.httpServer
